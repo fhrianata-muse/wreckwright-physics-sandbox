@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WRECKWRIGHT — Build it. Break it.</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #2E3A5C;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  #ww-game { position: fixed; inset: 0; }
+  #ww-game canvas { display: block; width: 100%; height: 100%; }
+  #ww-hud { position: fixed; inset: 0; pointer-events: none; }
+  .ww-top { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center;
+    gap: 14px; padding: 10px 14px; background: rgba(46,58,92,0.85); color: #F5E9D0; }
+  .ww-title { font-size: 22px; font-weight: 800; letter-spacing: 2px; color: #FFD27A; line-height: 1; }
+  .ww-tag { font-size: 11px; letter-spacing: 1px; color: #C9B18A; }
+  .ww-phase { font-size: 15px; font-weight: 800; letter-spacing: 2px; padding: 5px 12px; border-radius: 4px; }
+  .ww-phase-build { background: #58C96B; color: #12240F; }
+  .ww-phase-test { background: #E5484D; color: #FFF; }
+  .ww-stats { display: flex; gap: 14px; margin-left: auto; }
+  .ww-stat { font-size: 14px; font-weight: 700; letter-spacing: 1px; background: rgba(0,0,0,0.3);
+    padding: 5px 10px; border-radius: 4px; white-space: nowrap; }
+  .ww-actions { display: flex; gap: 8px; }
+  .ww-btn { pointer-events: auto; font-size: 13px; font-weight: 700; padding: 7px 12px;
+    border: 1px solid #FFD27A; border-radius: 4px; background: transparent; color: #FFD27A; cursor: pointer; }
+  .ww-btn:hover { background: rgba(255,210,122,0.2); }
+  .ww-btn:disabled { opacity: 0.4; cursor: default; }
+  .ww-btn-primary { background: #FFD27A; color: #2E3A5C; }
+  .ww-toast { position: absolute; top: 64px; left: 50%; transform: translateX(-50%);
+    background: rgba(20,24,40,0.88); color: #FFE9B8; font-size: 15px; font-weight: 600;
+    padding: 9px 18px; border-radius: 6px; border: 1px solid #FFD27A; opacity: 0;
+    transition: opacity 0.25s; white-space: nowrap; max-width: 92vw; overflow: hidden;
+    text-overflow: ellipsis; }
+  .ww-toast.ww-show { opacity: 1; }
+  .ww-toolbar { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%);
+    display: flex; gap: 8px; padding: 8px; background: rgba(46,58,92,0.85);
+    border-radius: 8px; border: 1px solid rgba(255,210,122,0.5); pointer-events: auto; }
+  .ww-part { font-size: 13px; font-weight: 700; padding: 9px 12px; border-radius: 5px;
+    border: 1px solid #8A97A8; background: #3A4666; color: #EDE6D6; cursor: pointer; white-space: nowrap; }
+  .ww-part:hover { border-color: #FFD27A; }
+  .ww-part.ww-active { background: #FFD27A; color: #2E3A5C; border-color: #FFD27A; }
+  .ww-tool { background: #5C2E2E; border-color: #C96B58; }
+  .ww-tool:hover { border-color: #E5484D; }
+  .ww-sep { width: 1px; background: rgba(255,210,122,0.5); margin: 2px 2px; }
+  .ww-help { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+    font-size: 11px; color: rgba(245,233,208,0.75); letter-spacing: 0.4px; white-space: nowrap; }
+  .ww-diag:empty { display: none; }
+  .ww-diag { position: absolute; right: 10px; top: 64px; font-size: 11px; font-weight: 600;
+    color: rgba(245,233,208,0.85); background: rgba(20,24,40,0.6); padding: 3px 8px;
+    border-radius: 4px; letter-spacing: 0.5px; }
+</style>
+</head>
+<body>
+<div id="ww-game"></div>
+<div id="ww-hud"></div>
+<script src="vendor/three.min.js"></script>
+<script src="src/rng.js"></script>
+<script src="src/textures.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/world.js"></script>
+<script src="src/parts.js"></script>
+<script src="src/effects.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
